@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DV Support System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loader" class="loader"></div>
+
+<div id="app" style="display:none;">
+  <header class="app-header">
+    <h1>Gender-Responsive Domestic Violence Support</h1>
+    <button class="emergency-btn" onclick="triggerEmergency()">EMERGENCY</button>
+  </header>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="center-box">
+    <div class="form-box">
+      <h2>Login</h2>
+      <input type="text" id="loginUser" placeholder="Username">
+      <input type="password" id="loginPass" placeholder="Password">
+      <select id="loginRole">
+        <option value="survivor">Victim / Survivor</option>
+        <option value="counsellor">Counsellor</option>
+        <option value="legal">Legal Advisor</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button onclick="login()">Login</button>
+      <p>Don't have an account? <span class="link" onclick="showSignup()">Sign Up</span></p>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signupPage" class="center-box hidden">
+    <div class="form-box">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupUser" placeholder="Username">
+      <input type="password" id="signupPass" placeholder="Password">
+      <select id="signupRole">
+        <option value="survivor">Victim / Survivor</option>
+        <option value="counsellor">Counsellor</option>
+        <option value="legal">Legal Advisor</option>
+      </select>
+      <button onclick="signup()">Create Account</button>
+      <p>Already have an account? <span class="link" onclick="showLogin()">Login</span></p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+    <h2 class="section-title">User Roles</h2>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <h3>Admin</h3>
+        <p>Manage platform safety & resources.</p>
+      </div>
+
+      <div class="role-card">
+        <h3>Victim / Survivor</h3>
+        <p>Confidential access to help & secure case updates.</p>
+      </div>
+
+      <div class="role-card">
+        <h3>Counsellor</h3>
+        <p>Provide emotional support & referrals.</p>
+      </div>
+
+      <div class="role-card">
+        <h3>Legal Advisor</h3>
+        <p>Support with legal options and filing processes.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Seek confidential help</h2>
+
+    <div class="help-section">
+      <!-- LEFT FORM -->
+      <div class="help-form">
+        <label>I am</label>
+        <select id="helpIdentity">
+          <option>Select</option>
+          <option>Victim</option>
+          <option>Witness</option>
+          <option>Family Member</option>
+        </select>
+
+        <label>Region / City</label>
+        <input type="text" id="helpCity" placeholder="Eg: Nairobi">
+
+        <label>What do you need help with?</label>
+        <textarea id="helpMessage" placeholder="Write only what you are comfortable sharing"></textarea>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="sendHelpRequest()">Send request</button>
+          <button class="btn-outline">Print safety plan</button>
+          <button class="btn-outline" onclick="quickExit()">Quick exit</button>
+        </div>
+      </div>
+
+      <!-- RIGHT IMMEDIATE HELP -->
+      <div class="help-box">
+        <h3>Immediate help</h3>
+        <p>If in danger, call your local emergency number now.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
